@@ -1,0 +1,6 @@
+name = "ihms2-well-order"
+version = "0.1.0"
+defaultTargets = ["IHMS2"]
+
+[[lean_lib]]
+name = "IHMS2"
