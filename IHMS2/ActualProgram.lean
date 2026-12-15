@@ -49,8 +49,8 @@ inductive Next (M : Rows) (p k : Nat) : Matrix → Prop where
       (picked : IsPicked M h p r) : Next M p k (output M h p s r k)
 
 inductive Generated : Matrix → Prop where
-  | apex (n) : Generated [zero,ones (n+1)]
-  | move {M p k R} : Generated (cols M 0 (p+1)) → Mountain M p → Next M p k R → Generated R
+  | apex (n : Nat) : Generated [zero,ones (n+1)]
+  | move {M : Rows} {p k : Nat} {R : Matrix} : Generated (cols M 0 (p+1)) → Mountain M p → Next M p k R → Generated R
 
 theorem Next.unique (a : Next M p k L) (b : Next M p k N) : L = N := by
   cases a with

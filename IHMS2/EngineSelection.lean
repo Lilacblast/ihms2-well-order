@@ -7,7 +7,9 @@ variable {M N : Rows} {L R : Matrix} {p n k i j b s r d t x y h u w m : Nat}
 variable {rs xs : List Nat}
 
 theorem maximumRoot (ord : (s::xs).Pairwise (· > ·)) : (s::xs).max? = some s := by
-  apply (List.max?_eq_some_iff Nat.le_refl (by intros;omega) (fun _ _ _ => Nat.max_le)).mpr
+  first
+  | apply List.max?_eq_some_iff.mpr
+  | apply (List.max?_eq_some_iff Nat.le_refl (by intros;omega) (fun _ _ _ => Nat.max_le)).mpr
   exact ⟨List.mem_cons_self,fun x m => (List.mem_cons.mp m).elim (fun e => Nat.le_of_eq e)
     (fun t => Nat.le_of_lt ((List.pairwise_cons.mp ord).1 x t))⟩
 
@@ -33,7 +35,9 @@ def minimumRoot (rs : List Nat) (c : Nat) := (rs.filter (fun x => decide (c ≤ 
 theorem minimumEq (ord : (s::xs).Pairwise (· > ·)) :
     minimumRoot (s::xs) (excluded (small M h p s) (s::xs)) = some (initial M h p s xs) := by
   obtain ⟨m,l,least⟩ := initialSpec (Y:=M) (h:=h) (p:=p) ord
-  apply (List.min?_eq_some_iff Nat.le_refl (by intros;omega) (fun _ _ _ => Nat.le_min)).mpr
+  first
+  | apply List.min?_eq_some_iff.mpr
+  | apply (List.min?_eq_some_iff Nat.le_refl (by intros;omega) (fun _ _ _ => Nat.le_min)).mpr
   simp only [List.mem_filter,decide_eq_true_eq]
   exact ⟨⟨m,l⟩,fun _ v => least _ v.1 v.2⟩
 

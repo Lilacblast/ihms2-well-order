@@ -6,15 +6,15 @@ variable {L R : Matrix} {p n k i j m : Nat} {X Y Z : Option Matrix}
 
 /-- none is Limit. The finite empty matrix is the zero term. -/
 inductive FS : Option Matrix → Nat → Option Matrix → Prop where
-  | limit (k) : FS none k (some [zero,ones (k+1)])
-  | zero (k) : FS (some []) k (some [])
-  | expand {L p k R} : L.length = p+1 → Next (rows L) p k R → FS (some L) k (some R)
+  | limit (k : Nat) : FS none k (some [zero,ones (k+1)])
+  | zero (k : Nat) : FS (some []) k (some [])
+  | expand {L : Matrix} {p k : Nat} {R : Matrix} : L.length = p+1 → Next (rows L) p k R → FS (some L) k (some R)
 
 /-- No legality, sorting, certificate or row bound is imposed on a move. -/
 inductive Standard : Option Matrix → Prop where
   | limit : Standard none
   | zero : Standard (some [])
-  | move {X k Y} : Standard X → FS X k Y → Standard Y
+  | move {X : Option Matrix} {k : Nat} {Y : Option Matrix} : Standard X → FS X k Y → Standard Y
 
 def Earlier : Option Matrix → Option Matrix → Prop
   | some l, some r => MatLT l r
@@ -30,7 +30,8 @@ theorem generatedEmpty : Generated [] := by
     | pop z => exact .pop z
     | copy h s r act d pick =>
       have a := Next.copy h s r act d pick (k:=0)
-      simpa only [output,Nat.zero_mul,cols,List.range_zero,List.map_nil,List.append_nil] using a
+      simp only [output,Nat.zero_mul,cols,List.range_zero,List.map_nil,List.append_nil] at a
+      exact a
   have u := (closedNext e rfl s).1
   exact (closedNext u (p:=0) (k:=0) rfl (.pop (fun _ => rfl))).1
 

@@ -43,7 +43,9 @@ theorem ptrExternal (b : q ∈ path M j x) (v : ptr M j x ≤ q) :
   cases e : dad M j x with
   | none => simp [ptr,e,indexOf]
   | some a =>
-    have l : a < q := by simpa [ptr,e,indexOf] using v
+    have l : a < q := by
+      simp [ptr,e,indexOf] at v
+      exact v
     have t := retainedAlong (dadPath e).1 b (Nat.le_of_lt l)
     simpa [ptr,e,indexOf] using (show a+1 ≤ ptr M j q from ptrInPast (pastMem.mpr ⟨t,l⟩))
 

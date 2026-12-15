@@ -1,4 +1,12 @@
-# IHMS2 标准项的良序性
+# IHMS2 标准项的良序性与序型
+
+**序型**　有限标准 IHMS2 矩阵按列优先字典序排列，序型恰为完全二阶算术的证明论序数 $|Z_2|$。这包括空矩阵。再计入独立的最大项 `Limit`，序型为 $|Z_2|+1$。
+
+**Order type.** The finite standard IHMS2 matrices have order type $|Z_2|$, the proof-theoretic ordinal of full second-order arithmetic. Including the extra maximum `Limit` gives $|Z_2|+1$.
+
+[Lean 等号](ordinal/IHMS2Z2.lean) · [序型证明与复现](ordinal/README.md)
+
+## 良序定理
 
 **定理**　从最大项 `Limit` 出发，每步任选一个自然数下标作基本列展开。所有经有限次展开可达的项，按矩阵的列优先字典序构成良序。每一项只用有限行，定理没有预先固定全局行数上界。
 
@@ -6,16 +14,16 @@
 
 [主定理](IHMS2/StandardOrder.lean) · [生成规则](IHMS2/LimitTerms.lean) · [数组实现](IHMS2/LoadedArrays.lean) · [证明导读](PROOF.md)
 
-## 复现
+## 单独复现良序证明
 
-使用 Lean 4.20.0 和随附的标准库。项目没有 Mathlib 或其他外部包依赖。安装带有 Lake 的对应工具链后，在仓库根目录运行
+根项目使用 Lean 4.20.0 和随附的标准库，无外部包依赖。[序型子项目](ordinal/README.md)使用 Lean 4.33.0-rc1 和 Mathlib。单独验证良序时，在仓库根目录运行
 
 ```sh
 lake build
 lake env lean Check.lean
 ```
 
-第一条命令从源码构建整个证明。第二条命令显示主要定理的类型和公理依赖，并用两个具体展开检查数组表示。使用 elan 时，项目的 [lean-toolchain](lean-toolchain) 指定版本。
+第一条命令从源码构建良序证明。第二条命令显示主要定理的类型和公理依赖，并用两个具体展开检查数组表示。使用 elan 时，项目的 [lean-toolchain](lean-toolchain) 指定版本。
 
 要在自己的 Lean 文件中使用结论，可以写
 

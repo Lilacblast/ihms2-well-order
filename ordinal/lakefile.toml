@@ -1,0 +1,20 @@
+name = "ihms2-ordinal"
+version = "0.1.0"
+defaultTargets = ["IHMS2Z2"]
+
+[[require]]
+name = "z2_eq_bm4"
+git = "https://github.com/apgoucher/z2_eq_bm4.git"
+rev = "fd800eccc0d345f9d23dddbe86781d92c0de86b0"
+
+[[lean_lib]]
+name = "IHMS2"
+srcDir = ".."
+moreLeanArgs = ["-Dbackward.split=false", "-Dbackward.isDefEq.respectTransparency=false", "-Dbackward.isDefEq.respectTransparency.types=false"]
+
+[[lean_lib]]
+name = "IHMS2Bounds"
+moreLeanArgs = ["-Dbackward.split=false", "-Dbackward.isDefEq.respectTransparency=false", "-Dbackward.isDefEq.respectTransparency.types=false"]
+
+[[lean_lib]]
+name = "IHMS2Z2"

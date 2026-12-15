@@ -64,7 +64,7 @@ theorem canonicalEq (a : Proper X) (b : Proper Y) :
 /-- Only the actual top and its iterated outputs. -/
 inductive Reach : Option Data → Prop where
   | top : Reach none
-  | more {X} (k : Nat) : Reach X → Reach (step X k)
+  | more {X : Option Data} (k : Nat) : Reach X → Reach (step X k)
 
 theorem reachZero : Reach (some []) := by
   have e : step (step (step none 0) 0) 0 = some [] := by decide

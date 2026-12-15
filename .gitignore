@@ -1,4 +1,5 @@
 /.lake/
+/ordinal/.lake/
 *.olean
 *.ilean
 *.olean.*

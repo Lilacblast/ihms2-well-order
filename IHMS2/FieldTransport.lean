@@ -270,7 +270,7 @@ theorem clipUp (t : Schedule) (i : Nat) (l) :
     cases x with
     | star n => simp [weak,clip,base,hit]
     | tag a n =>
-      simp only [clip,base,hit,Bool.false_eq_true,if_false]
+      rw [clip,clip,if_neg (by simp [base,hit])]
       split
       · exact Or.inr (Or.inl True.intro)
       rcases ih (i+1) with e|l
@@ -321,10 +321,12 @@ theorem separator {l r} (real : ∀ x ∈ r, raw x) :
       have tail := ih (r:=ys) (fun a m => real _ (List.mem_cons_of_mem _ m)) (i+1)
       cases x with
       | star n => cases y <;> simp [raw,clip,base,hit,Lex,lt] at *
-      | tag a n => simp only [clip,base,hit,Bool.false_eq_true,if_false,Lex] <;>
-          simp only [base] at tail <;> simp [tail]
-      | num n => simp only [clip,base,hit,Bool.false_eq_true,if_false,Lex] <;>
-          simp only [base] at tail <;> simp [tail]
+      | tag a n =>
+        rw [clip,if_neg (by simp [base,hit])]
+        simp [Lex,tail]
+      | num n =>
+        rw [clip,if_neg (by simp [base,hit])]
+        simp [Lex,tail]
 
 theorem transferCut {s a α x} (low : old α x) (high : α ≤ s) :
     if hit none x then hit (some α) (transfer s a x) = true
